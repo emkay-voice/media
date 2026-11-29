@@ -60,13 +60,16 @@
   .copy:hover { background: #253142; }
 
   .songs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 18px; }
-  .song { display: grid; grid-template-columns: 1fr minmax(220px, 320px) auto; gap: 14px; align-items: center;
+  .song { display: grid; grid-template-columns: 1fr minmax(220px, 320px) 150px; gap: 14px; align-items: center;
           padding: 10px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
   .song:first-child { border-top: 0; }
   .song.hit { background: rgba(34,167,240,.08); }
   .song b { font-weight: 500; }
   .song small { color: var(--muted); margin-left: 6px; }
   .song audio { width: 100%; height: 36px; }
+  .song .links { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+  .lyr { font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .lyr:hover { text-decoration: underline; }
   h3.group { font-weight: 500; font-size: 16px; color: var(--soft); margin: 22px 0 8px; }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
@@ -163,6 +166,13 @@ const MUSIC = [
   ]},
 ];
 
+// Each song's lyrics (music/lyrics/<song>.md, shown on GitHub), found from the recording's id.
+const LYRICS = [["swing", "emkay-swing"], ["tango", "emkay-tango"], ["hey-emkay", "hey-emkay"], ["hej-emkay", "hey-emkay"],
+  ["emkay-rock", "emkay-rock"], ["offline-island", "offline-island"], ["goodnight", "goodnight-emkay"],
+  ["daisy", "daisy-bell"], ["jingle", "jingle-bells"], ["jerusalem", "jerusalem"]];
+const lyricsFor = (id) => (LYRICS.find(([k]) => id.includes(k)) || [])[1];
+const GH = "https://github.com/emkay-voice/media/blob/main/music/lyrics/";
+
 // The page's language, as on the front page: ?lang=, then the one picked
 // before (shared with the front page), then the browser's; English as fallback.
 const LANGS = Object.keys(TEXTS);
@@ -216,7 +226,9 @@ function build() {
     el("div", { class: "songs" }, ...g.items.map(([id, name, sung, src]) => el("div", { class: "song", id },
       el("div", {}, el("b", { text: name }), el("small", { text: sung })),
       el("audio", { controls: "", preload: "none", src }),
-      copyButton(id)))),
+      el("div", { class: "links" },
+        ...(lyricsFor(id) ? [el("a", { class: "lyr", href: GH + lyricsFor(id) + ".md", text: t("lyrics") })] : []),
+        copyButton(id))))),
   ]));
 }
 
