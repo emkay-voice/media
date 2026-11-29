@@ -1,0 +1,35 @@
+# Emkay media
+
+Videos and recordings of [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in your browser,
+and how they are made. Shown at **https://emkay.ai/media/** (GitHub Pages; every item has its own link,
+e.g. `emkay.ai/media/#promo-da`). The files are played straight from the site – no YouTube, nothing that tracks.
+
+| Folder | What is in it |
+| --- | --- |
+| `promo/` | The promo film in Danish and English, and `build/`: the code that makes it (script, voice, jam, screenshots, the visage face) |
+| `demos/` | Screen recordings of Emkay in use: Emkay Dev, Emkay Blocks' "Show me how", the jam band, Emkay singing; `tools/` holds the recording scripts |
+| `music/` | Emkay singing (`sings/`), karaoke versions for you to sing (`karaoke/`) and jam band demos (`jamband/`) |
+| `diverse/` | Drafts, older takes and samples from along the way – not perfect, but good to have. Not shown on the page |
+
+`index.html` and `texts.js` are the page, built like the other pages on emkay.ai, in Emkay's 12 languages.
+To add something: put the file in its folder and add a line to `VIDEOS` or `MUSIC` in `index.html`
+(and, for a video, its title and text in `texts.js`).
+
+Keep files under 100 MB (GitHub's limit); the promo films are encoded with
+`ffmpeg -c:v libx264 -crf 27 -tune stillimage -c:a aac -b:a 128k -movflags +faststart`.
+
+## About the music
+
+Emkay's own songs (Hey Emkay, Emkay's Swing, Emkay's Tango, Emkay Rock, Offline Island, Goodnight from Emkay)
+were written for [ovos-skill-karaoke](https://github.com/emkay-voice/ovos-skill-karaoke). Daisy Bell (1892),
+Jingle Bells (1857) and Jerusalem (Blake and Parry, 1916, a nod to Mycroft's singing skill) are in the public domain.
+The singing is Emkay's own Piper voice tuned to the melody, played with
+[ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi); the jams are
+[ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband).
+
+## License
+
+The code (`index.html`, `texts.js`, `promo/build/`, `demos/tools/`) is Apache-2.0, like the rest of emkay-voice.
+The videos and recordings are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use them freely, and
+credit "Emkay – emkay.ai". The screenshots in the videos show emkay.ai and Emkay itself; the face is based on
+[ovos-visage](https://github.com/OscillateLabsLLC/ovos-visage) (Apache-2.0).

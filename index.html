@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emkay – videos and sound</title>
+<meta name="description" content="Videos and recordings of Emkay: the promo film, demos of Emkay Blocks, Emkay Dev, karaoke and the jam band, and Emkay's songs.">
+<meta name="theme-color" content="#05070a">
+<meta property="og:title" content="Emkay – videos and sound">
+<meta property="og:description" content="The promo film, demos and Emkay's songs – in your browser, no tracking.">
+<meta property="og:image" content="https://emkay.ai/media/promo/emkay-promo-en.jpg">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<!--
+  emkay.ai/media/: Emkay's videos and recordings, served by GitHub Pages from
+  emkay-voice/media (a project site under emkay.ai). Built like kiosk/ and
+  capsule/ on emkay.ai: the same look, the same language picker and the same
+  remembered language ("emkay-site-lang"). Every text is in texts.js; an
+  element shows the text of its data-t key.
+
+  The files are plain <video>/<audio> from this site itself: no YouTube, no
+  player scripts, nothing that tracks. Every item has an id, so a link like
+  emkay.ai/media/#promo-da jumps to it; "Copy link" copies that link.
+  The lists below (ITEMS) say what is shown; drafts live in diverse/ and are
+  only linked to on GitHub.
+-->
+<style>
+  :root { --bg: #05070a; --card: #141b24; --ink: #fff; --muted: #8a96a8; --line: #232c38;
+          --accent: #22a7f0; --accent-strong: #1478c8; --soft: #c7d0dc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 22px 60px; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; }
+  .top a { color: var(--soft); text-decoration: none; font-size: 15px; }
+  .top select { background: var(--card); color: var(--soft); border: 1px solid var(--line);
+                border-radius: 20px; padding: 6px 12px; font: inherit; font-size: 14px; }
+
+  header { text-align: center; padding: 34px 0 10px; }
+  h1 { font-weight: 300; letter-spacing: .3em; font-size: 42px; margin: 0; }
+  h1 small { display: block; letter-spacing: .55em; font-size: 15px; color: var(--muted); margin-top: 6px; }
+  .tag { color: var(--soft); margin: 16px auto 0; font-size: 19px; max-width: 720px; }
+
+  h2 { font-weight: 500; font-size: 24px; margin: 48px 0 6px; }
+  .lead { color: var(--soft); margin: 0 0 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+          scroll-margin-top: 20px; transition: border-color .3s, box-shadow .3s; }
+  .item.hit { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,167,240,.25); }
+  .item video { width: 100%; display: block; background: #000; aspect-ratio: 16 / 9; object-fit: contain; }
+  .item .body { padding: 12px 18px 16px; }
+  .item h3 { margin: 0 0 4px; font-size: 17px; }
+  .item p { margin: 0; color: var(--soft); font-size: 15px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; }
+  .meta span { color: var(--muted); font-size: 13px; }
+  .copy { background: #1b2430; color: var(--soft); border: 0; border-radius: 20px; padding: 6px 14px;
+          font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .copy:hover { background: #253142; }
+
+  .songs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 18px; }
+  .song { display: grid; grid-template-columns: 1fr minmax(220px, 320px) auto; gap: 14px; align-items: center;
+          padding: 10px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+  .song:first-child { border-top: 0; }
+  .song.hit { background: rgba(34,167,240,.08); }
+  .song b { font-weight: 500; }
+  .song small { color: var(--muted); margin-left: 6px; }
+  .song audio { width: 100%; height: 36px; }
+  h3.group { font-weight: 500; font-size: 16px; color: var(--soft); margin: 22px 0 8px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
+  .card p { margin: 0 0 10px; color: var(--soft); }
+  .card p:last-child { margin: 0; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 56px; }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .song { grid-template-columns: 1fr auto; }
+    .song audio { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a href="../" data-t="back"></a>
+  <select id="lang" aria-label="Language"></select>
+</div>
+
+<header>
+  <h1>EMKAY<small>MEDIA</small></h1>
+  <p class="tag" data-t="tag"></p>
+</header>
+
+<h2 data-t="h_promo"></h2>
+<p class="lead" data-t="p_promo"></p>
+<div class="grid" id="promo"></div>
+
+<h2 data-t="h_demos"></h2>
+<p class="lead" data-t="p_demos"></p>
+<div class="grid" id="demos"></div>
+
+<h2 data-t="h_music"></h2>
+<p class="lead" data-t="p_music"></p>
+<div id="music"></div>
+
+<h2 data-t="h_more"></h2>
+<div class="card">
+  <p data-t="p_more"></p>
+  <p><a href="https://github.com/emkay-voice/media" data-t="btn_github"></a></p>
+</div>
+
+<footer>
+  <p><a href="https://github.com/emkay-voice/media" data-t="f_source"></a> ·
+     <a href="../">emkay.ai</a> ·
+     <a href="https://openvoiceos.org">OpenVoiceOS</a></p>
+  <p data-t="f_note"></p>
+</footer>
+</main>
+
+<script src="texts.js"></script>
+<script>
+// What the page shows. Videos: id, file, poster, text keys <key>_t / <key>_d, the language spoken.
+const VIDEOS = {
+  promo: [
+    { id: "promo-da", src: "promo/emkay-promo-da.mp4", poster: "promo/emkay-promo-da.jpg", key: "promo_da", lang: "Dansk" },
+    { id: "promo-en", src: "promo/emkay-promo-en.mp4", poster: "promo/emkay-promo-en.jpg", key: "promo_en", lang: "English" },
+  ],
+  demos: [
+    { id: "dev", src: "demos/emkay-dev-show-and-tell.mp4", poster: "demos/posters/emkay-dev-show-and-tell.jpg", key: "dev", lang: "English" },
+    { id: "blocks", src: "demos/emkay-blocks-show-me-how.mp4", poster: "demos/posters/emkay-blocks-show-me-how.jpg", key: "blocks", lang: "English" },
+    { id: "jamband", src: "demos/emkay-jamband.mp4", poster: "demos/posters/emkay-jamband.jpg", key: "jamband", lang: "English" },
+    { id: "sings", src: "demos/emkay-sings.mp4", poster: "demos/posters/emkay-sings.jpg", key: "sings", lang: "English" },
+    { id: "jams", src: "demos/emkay-jams.mp4", poster: "demos/posters/emkay-jams.jpg", key: "jams", lang: "English" },
+  ],
+};
+// Recordings, by group. Song names stay as they are; the language is what Emkay sings in.
+const MUSIC = [
+  { group: "g_sings", items: [
+    ["hey-emkay-disco-en", "Hey Emkay (disco)", "English", "music/sings/hey-emkay-disco-en.mp3"],
+    ["hey-emkay-en-alan", "Hey Emkay (Alan)", "English", "music/sings/hey-emkay-en-alan.mp3"],
+    ["hey-emkay-disco-da", "Hey Emkay (disco)", "Dansk", "music/sings/hey-emkay-disco-da.mp3"],
+    ["hej-emkay-da", "Hej Emkay", "Dansk", "music/sings/hej-emkay-da.mp3"],
+    ["emkays-swing-en", "Emkay's Swing", "English", "music/sings/emkays-swing-en-alan.mp3"],
+    ["emkays-swing-da", "Emkay's Swing", "Dansk", "music/sings/emkays-swing-da.mp3"],
+    ["emkays-tango-en", "Emkay's Tango", "English", "music/sings/emkays-tango-en.mp3"],
+    ["emkays-tango-da", "Emkay's Tango", "Dansk", "music/sings/emkays-tango-da.mp3"],
+    ["emkay-rock", "Emkay Rock", "English", "music/sings/emkay-rock.mp3"],
+    ["offline-island", "Offline Island", "English", "music/sings/offline-island.mp3"],
+    ["goodnight-emkay", "Goodnight from Emkay", "English", "music/sings/goodnight-emkay.mp3"],
+    ["daisy-bell", "Daisy Bell", "English", "music/sings/daisy-bell-en.mp3"],
+    ["jingle-bells", "Jingle Bells", "English", "music/sings/jingle-bells-en.mp3"],
+    ["jerusalem", "Jerusalem", "English", "music/sings/jerusalem.mp3"],
+  ]},
+  { group: "g_karaoke", items: [
+    ["karaoke-hey-emkay", "Hey Emkay (disco)", "", "music/karaoke/karaoke-hey-emkay-disco.mp3"],
+    ["karaoke-jerusalem", "Jerusalem", "", "music/karaoke/karaoke-jerusalem.mp3"],
+  ]},
+  { group: "g_jamband", items: [
+    ["jamband-blues-en", "Blues", "English", "music/jamband/jamband-blues-en.mp3"],
+    ["jamband-blues-da", "Blues", "Dansk", "music/jamband/jamband-blues-da.mp3"],
+  ]},
+];
+
+// The page's language, as on the front page: ?lang=, then the one picked
+// before (shared with the front page), then the browser's; English as fallback.
+const LANGS = Object.keys(TEXTS);
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null;
+  try { saved = localStorage.getItem("emkay-site-lang"); } catch {}
+  for (const want of [q, saved, ...(navigator.languages || [navigator.language])]) {
+    if (!want) continue;
+    const w = want.toLowerCase();
+    const hit = LANGS.find((l) => l.toLowerCase() === w) || LANGS.find((l) => l.split("-")[0].toLowerCase() === w.split("-")[0]);
+    if (hit) return hit;
+  }
+  return "en";
+}
+let lang = pickLang();
+const t = (key) => TEXTS[lang][key] ?? TEXTS.en[key];
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v);
+  }
+  e.append(...kids);
+  return e;
+}
+
+function copyButton(id) {
+  const b = el("button", { class: "copy", type: "button", text: t("copy") });
+  b.onclick = async () => {
+    const url = location.origin + location.pathname + "#" + id;
+    try { await navigator.clipboard.writeText(url); b.textContent = t("copied"); } catch { location.hash = id; }
+    setTimeout(() => { b.textContent = t("copy"); }, 1600);
+  };
+  return b;
+}
+
+function build() {
+  for (const [section, list] of Object.entries(VIDEOS)) {
+    const grid = document.getElementById(section);
+    grid.replaceChildren(...list.map((v) => el("article", { class: "item", id: v.id },
+      el("video", { controls: "", preload: "none", playsinline: "", poster: v.poster, src: v.src }),
+      el("div", { class: "body" },
+        el("h3", { text: t(v.key + "_t") }),
+        el("p", { text: t(v.key + "_d") }),
+        el("div", { class: "meta" }, el("span", { text: v.lang }), copyButton(v.id))))));
+  }
+  const music = document.getElementById("music");
+  music.replaceChildren(...MUSIC.flatMap((g) => [
+    el("h3", { class: "group", text: t(g.group) }),
+    el("div", { class: "songs" }, ...g.items.map(([id, name, sung, src]) => el("div", { class: "song", id },
+      el("div", {}, el("b", { text: name }), el("small", { text: sung })),
+      el("audio", { controls: "", preload: "none", src }),
+      copyButton(id)))),
+  ]));
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelector('meta[name="description"]').content = t("description");
+  // texts may hold <b> and links: they are ours, from texts.js
+  document.querySelectorAll("[data-t]").forEach((e) => { e.innerHTML = t(e.dataset.t); });
+  build();
+  showHash();
+}
+
+// A link like #promo-da: scroll to it and mark it for a moment.
+function showHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({ block: "center" });
+  target.classList.add("hit");
+  setTimeout(() => target.classList.remove("hit"), 2500);
+}
+window.addEventListener("hashchange", showHash);
+
+const picker = document.getElementById("lang");
+for (const l of LANGS) picker.append(new Option(TEXTS[l]._name, l));
+picker.value = lang;
+picker.onchange = () => {
+  lang = picker.value;
+  try { localStorage.setItem("emkay-site-lang", lang); } catch {}
+  render();
+};
+render();
+</script>
+</body>
+</html>
