@@ -7,7 +7,7 @@ e.g. `emkay.ai/media/#promo-da`). The files are played straight from the site �
 | Folder | What is in it |
 | --- | --- |
 | `promo/` | The promo film in Danish and English, and `build/`: the code that makes it (script, voice, jam, screenshots, the visage face) |
-| `demos/` | Screen recordings of Emkay in use: Emkay Dev, Emkay Blocks' "Show me how", the jam band, Emkay singing; `tools/` holds the recording scripts |
+| `demos/` | Screen recordings of Emkay in use: Emkay Dev, Emkay Blocks' "Show me how", the jam band, Emkay singing – and the exercise coach with the jam band, made by code; `tools/` holds the recording scripts (`tools/exercise-coach/` the coach video's) |
 | `music/` | Emkay singing (`sings/`), karaoke versions for you to sing (`karaoke/`), jam band demos (`jamband/`) and the songs' lyrics in every language they have (`lyrics/`, made from ovos-skill-karaoke's songbook by `make_lyrics.py`) |
 | `diverse/` | Drafts, older takes and samples from along the way – not perfect, but good to have. Not shown on the page |
 
