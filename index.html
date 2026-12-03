@@ -51,6 +51,10 @@
   .item.hit { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,167,240,.25); }
   .item video { width: 100%; display: block; background: #000; aspect-ratio: 16 / 9; object-fit: contain; }
   .item .body { padding: 12px 18px 16px; }
+  .grid.shorts { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid.shorts .item video { aspect-ratio: 9 / 16; }
+  .grid.shorts .item .body { padding: 10px 12px 12px; }
+  .grid.shorts .item h3 { font-size: 15px; }
   .item h3 { margin: 0 0 4px; font-size: 17px; }
   .item p { margin: 0; color: var(--soft); font-size: 15px; }
   .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; }
@@ -79,6 +83,7 @@
 
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
+    .grid.shorts { grid-template-columns: repeat(2, 1fr); }
     .song { grid-template-columns: 1fr auto; }
     .song audio { grid-column: 1 / -1; grid-row: 2; }
   }
@@ -95,6 +100,10 @@
   <h1>EMKAY<small>MEDIA</small></h1>
   <p class="tag" data-t="tag"></p>
 </header>
+
+<h2 data-t="h_shorts"></h2>
+<p class="lead" data-t="p_shorts"></p>
+<div class="grid shorts" id="shorts"></div>
 
 <h2 data-t="h_promo"></h2>
 <p class="lead" data-t="p_promo"></p>
@@ -126,6 +135,25 @@
 <script>
 // What the page shows. Videos: id, file, poster, text keys <key>_t / <key>_d, the language spoken.
 const VIDEOS = {
+  // the shorts (9:16, shorts/build): in Danish on a Danish page, else in English
+  shorts: [
+    { id: "short-hey-emkay", short: "hey-emkay", key: "s_hey_emkay" },
+    { id: "short-ask", short: "ask", key: "s_ask" },
+    { id: "short-coach", short: "coach", key: "s_coach" },
+    { id: "short-dance", short: "dance", key: "s_dance" },
+    { id: "short-music", short: "music", key: "s_music" },
+    { id: "short-geo", short: "geo", key: "s_geo" },
+    { id: "short-sing", short: "sing", key: "s_sing" },
+    { id: "short-jam", short: "jam", key: "s_jam" },
+    { id: "short-stories", short: "stories", key: "s_stories" },
+    { id: "short-privacy", short: "privacy", key: "s_privacy" },
+    { id: "short-languages", short: "languages", key: "s_languages" },
+    { id: "short-panel", short: "panel", key: "s_panel" },
+    { id: "short-store", short: "store", key: "s_store" },
+    { id: "short-home", short: "home", key: "s_home" },
+    { id: "short-blocks", short: "blocks", key: "s_blocks" },
+    { id: "short-code", short: "code", key: "s_code" },
+  ],
   promo: [
     { id: "promo-da", src: "promo/emkay-promo-da.mp4", poster: "promo/emkay-promo-da.jpg", key: "promo_da", lang: "Dansk" },
     { id: "promo-en", src: "promo/emkay-promo-en.mp4", poster: "promo/emkay-promo-en.jpg", key: "promo_en", lang: "English" },
@@ -216,12 +244,20 @@ function copyButton(id) {
 function build() {
   for (const [section, list] of Object.entries(VIDEOS)) {
     const grid = document.getElementById(section);
-    grid.replaceChildren(...list.map((v) => el("article", { class: "item", id: v.id },
-      el("video", { controls: "", preload: "none", playsinline: "", poster: v.poster, src: v.src }),
-      el("div", { class: "body" },
-        el("h3", { text: t(v.key + "_t") }),
-        el("p", { text: t(v.key + "_d") }),
-        el("div", { class: "meta" }, el("span", { text: v.lang }), copyButton(v.id))))));
+    grid.replaceChildren(...list.map((v) => {
+      if (v.short) {                       // a short: the page's language when there is one, else English
+        const l = lang === "da" ? "da" : "en";
+        v = { ...v, src: `shorts/emkay-${v.short}-${l}.mp4`, poster: `shorts/posters/emkay-${v.short}-${l}.jpg`,
+              lang: l === "da" ? "Dansk" : "English" };
+      }
+      const desc = TEXTS[lang][v.key + "_d"] ?? TEXTS.en[v.key + "_d"];
+      return el("article", { class: "item", id: v.id },
+        el("video", { controls: "", preload: "none", playsinline: "", poster: v.poster, src: v.src }),
+        el("div", { class: "body" },
+          el("h3", { text: t(v.key + "_t") }),
+          ...(desc ? [el("p", { text: desc })] : []),
+          el("div", { class: "meta" }, el("span", { text: v.lang }), copyButton(v.id))));
+    }));
   }
   const music = document.getElementById("music");
   music.replaceChildren(...MUSIC.flatMap((g) => [

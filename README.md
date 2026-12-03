@@ -6,6 +6,7 @@ e.g. `emkay.ai/media/#promo-da`). The files are played straight from the site �
 
 | Folder | What is in it |
 | --- | --- |
+| `shorts/` | Short 9:16 videos for TikTok, YouTube Shorts and Reels, one thing Emkay can do in each, in English and Danish (`emkay-<name>-<lang>.mp4`, posters in `posters/`), and `build/`: the code that records the real Emkay in a phone-sized window and puts the shorts together |
 | `promo/` | The promo film in Danish and English, and `build/`: the code that makes it (script, voice, jam, screenshots, the visage face) |
 | `demos/` | Screen recordings of Emkay in use: Emkay Dev, Emkay Blocks' "Show me how", the jam band, Emkay singing, About Emkay (Emkay telling about himself in Danish and English, made by [ovos-skill-about-emkay](https://github.com/emkay-voice/ovos-skill-about-emkay)'s `tools/make_video.py` from the skill's own scenes) – and the exercise coach with the jam band, made by code; `tools/` holds the recording scripts (`tools/exercise-coach/` the coach video's) |
 | `music/` | Emkay singing (`sings/`), karaoke versions for you to sing (`karaoke/`), jam band demos (`jamband/`) and the songs' lyrics in every language they have (`lyrics/`, made from ovos-skill-karaoke's songbook by `make_lyrics.py`) |
@@ -29,7 +30,7 @@ The singing is Emkay's own Piper voice tuned to the melody, played with
 
 ## License
 
-The code (`index.html`, `texts.js`, `promo/build/`, `demos/tools/`) is Apache-2.0, like the rest of emkay-voice.
+The code (`index.html`, `texts.js`, `promo/build/`, `demos/tools/`, `shorts/build/`) is Apache-2.0, like the rest of emkay-voice.
 The videos and recordings are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use them freely, and
 credit "Emkay – emkay.ai". The screenshots in the videos show emkay.ai and Emkay itself; the face is based on
 [ovos-visage](https://github.com/OscillateLabsLLC/ovos-visage) (Apache-2.0).
