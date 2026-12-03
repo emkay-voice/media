@@ -16,7 +16,7 @@ END = {"kind": "end", "min": 3.2, "lines": {
     "en": ["Free and open · in your browser", "Your voice stays on your device"],
     "da": ["Frit og åbent · i din browser", "Din stemme bliver på din enhed"]}}
 
-ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "sing", "jam", "stories", "privacy",
+ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "jam", "stories", "privacy",
          "languages", "panel", "store", "home", "blocks", "code"]
 
 FUNK = ("funk", ["drums", "bass", "guitar", "brass"], "saints")
@@ -108,16 +108,6 @@ SHORTS = {
                              "da": "Flag, hovedstæder, kort, matematik og meget mere. Lær noget, bare ved at snakke."}},
   ]},
 
-"sing": {
-  "music": None, "poster": 8.0,
-  "segments": [
-    {"kind": "hook", "title": {"en": "Can Emkay sing?", "da": "Kan Emkay synge?"},
-     "say": {"en": "Can I sing? Well… I'm a bit shy.", "da": "Kan jeg synge? Tja… jeg er lidt genert."}},
-    {"kind": "clip", "src": "demos/emkay-sings.mp4", "start": 21, "dur": 34, "pan": [0.5, 0.5], "crop_h": 1.0, "dark": False,
-     "sound": {"en": ["demos/emkay-sings.mp4", 21], "da": ["demos/emkay-sings.mp4", 21]}},
-    {"kind": "face", "say": {"en": "My own songs, in my own voice. And karaoke, when it's your turn.",
-                             "da": "Mine egne sange, med min egen stemme. Og karaoke, når det er din tur."}},
-  ]},
 
 "jam": {
   "music": None, "poster": 8.0,
