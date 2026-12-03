@@ -16,7 +16,7 @@ END = {"kind": "end", "min": 3.2, "lines": {
     "en": ["Free and open · in your browser", "Your voice stays on your device"],
     "da": ["Frit og åbent · i din browser", "Din stemme bliver på din enhed"]}}
 
-ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "jam", "stories", "privacy",
+ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "stories", "privacy",
          "languages", "panel", "store", "home", "blocks", "code"]
 
 FUNK = ("funk", ["drums", "bass", "guitar", "brass"], "saints")
@@ -109,16 +109,6 @@ SHORTS = {
   ]},
 
 
-"jam": {
-  "music": None, "poster": 8.0,
-  "segments": [
-    {"kind": "hook", "title": {"en": "A band you lead with your voice", "da": "Et band, du styrer med stemmen"},
-     "say": {"en": "Want a band? Just say so.", "da": "Vil du have et band? Sig det bare."}},
-    {"kind": "clip", "src": "demos/emkay-jamband.mp4", "start": 5, "dur": 30, "pan": [0.5, 0.5], "crop_h": 1.0, "dark": False,
-     "sound": {"en": ["demos/emkay-jamband.mp4", 5], "da": ["demos/emkay-jamband.mp4", 5]}},
-    {"kind": "face", "say": {"en": "Drums, bass, a guitar solo, a break. You call it, the band plays. Nine styles, from reggae to tango.",
-                             "da": "Trommer, bas, en guitarsolo, et break. Du bestemmer, bandet spiller. Ni stilarter, fra reggae til tango."}},
-  ]},
 
 "stories": {
   "music": ("bossa", ["piano", "strings"], "twinkle"), "music_level": 0.8, "poster": 6.0,
