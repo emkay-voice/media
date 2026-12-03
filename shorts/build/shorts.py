@@ -16,7 +16,7 @@ END = {"kind": "end", "min": 3.2, "lines": {
     "en": ["Free and open · in your browser", "Your voice stays on your device"],
     "da": ["Frit og åbent · i din browser", "Din stemme bliver på din enhed"]}}
 
-ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "stories", "privacy",
+ORDER = ["hey-emkay", "ask", "coach", "dance", "music", "geo", "jam", "stories", "privacy",
          "languages", "panel", "store", "home", "blocks", "code"]
 
 FUNK = ("funk", ["drums", "bass", "guitar", "brass"], "saints")
@@ -109,6 +109,16 @@ SHORTS = {
   ]},
 
 
+
+"jam": {
+  "music": None, "poster": 10.0,
+  "segments": [
+    {"kind": "hook", "title": {"en": "A band you lead with your voice", "da": "Et band, du styrer med stemmen"},
+     "say": {"en": "Want a band? Just say: let's jam funk.", "da": "Vil du have et band? Sig bare: lad os jamme funk."}},
+    {"kind": "take", "take": "jam", "emkay": True, "band": True, "from": [2, -0.3], "to": [4, 7.5]},
+    {"kind": "take", "take": "jam", "emkay": True, "band": True, "from": [6, -0.3], "to": [6, 7]},
+    {"kind": "take", "take": "jam", "emkay": True, "band": True, "from": [7, 3.5], "to": [7, 8.2]},
+  ]},
 
 "stories": {
   "music": ("bossa", ["piano", "strings"], "twinkle"), "music_level": 0.8, "poster": 6.0,
