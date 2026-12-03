@@ -4,10 +4,14 @@ import json
 import time
 from pathlib import Path
 
-BUS_HOOK = """window.__bus = []; window.__t0 = performance.now();
+BUS_HOOK = """window.__bus = []; window.__midi = []; window.__t0 = performance.now();
 window.emkayVisage2.subscribe("core", (raw) => { try { const m = JSON.parse(raw);
   window.__bus.push({t: (performance.now() - window.__t0) / 1000, type: m.type,
-    text: (m.data && (m.data.utterance || '')) || ''}); } catch (e) {} }); true"""
+    text: (m.data && (m.data.utterance || '')) || ''});
+  // what the band plays: the very MIDI events the skills send (ovos-phal-plugin-midi), to be played again
+  if (m.type.startsWith("ovos.midi.") && !m.type.endsWith(".response"))
+    window.__midi.push({t: (performance.now() - window.__t0) / 1000, wall: Date.now() / 1000, type: m.type, data: m.data});
+  } catch (e) {} }); true"""
 W, H, SCALE = 412, 732, 2.6214     # 1080 x 1919 px
 
 
@@ -77,7 +81,9 @@ class Emkay:
         (folder / "frames").mkdir(parents=True, exist_ok=True)
         import base64
         frames, marks, n0 = [], [], len(self.bus())
+        midi0 = self.pg.evaluate("window.__midi.length")
         t0 = self.now()
+        wall_t0 = self.pg.evaluate("Date.now() / 1000")
         wall0 = time.time()
         cdp = self.ctx.new_cdp_session(self.pg)
 
@@ -134,7 +140,11 @@ class Emkay:
         events = [dict(m, t=round(m["t"] - t0, 3)) for m in self.bus()[n0:]
                   if m["type"].endswith("speak") or m["type"] in (
                       "recognizer_loop:utterance", "ovos.audio.output.started", "ovos.audio.output.ended")]
-        (folder / "take.json").write_text(json.dumps({"frames": frames, "marks": marks, "events": events},
+        midi = self.pg.evaluate(f"window.__midi.slice({midi0})")
+        for m in midi:
+            m["t"] = round(m["t"] - t0, 3)
+        (folder / "take.json").write_text(json.dumps({"frames": frames, "marks": marks, "events": events,
+                                                      "midi": midi, "wall_t0": wall_t0},
                                                      ensure_ascii=False, indent=1))
         return events
 

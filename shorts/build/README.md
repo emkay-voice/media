@@ -16,7 +16,11 @@ is the real thing:
   moment he said it, so the words are his. The Danish voice gets a few words respelled (`SPOKEN` in
   `build.py`), as in the promo.
 - **The face** is the promo's port of ovos-visage (`visage.py`), its mouth moving with the voice.
-- **The music** underneath is ovos-skill-jamband, played offline by ovos-phal-plugin-midi's synth
+- **The jam band short** plays what the band really played in the recording: `record.py` keeps the
+  `ovos.midi.events` the jam band sent (and its `ovos.midi.cancel`s), and `build.py` plays them again
+  at the times they were meant for with ovos-phal-plugin-midi's own synth – so the sound matches the
+  chords on the screen.
+- **The music** underneath the other shorts is ovos-skill-jamband, played offline by ovos-phal-plugin-midi's synth
   (`band.py`, from the exercise coach video), ducked while Emkay talks.
 
 `shorts.py` says what each short shows and says, in English and Danish; `build.py` puts it together with

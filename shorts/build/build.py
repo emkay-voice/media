@@ -312,6 +312,9 @@ class Short:
             self.listen.append((t, t + seg["listen"]))
             length = max(length, seg["listen"])
         length = max(length, seg.get("min", 0.6))
+        if seg.get("band") and "take" in data:
+            # the band as it played in the recording: the MIDI events the jam band sent, played again
+            self.sounds.append((t, take_band(data["take"], data["a"], data["a"] + length)))
         if seg.get("sound"):
             path, offset = pick(seg["sound"], lang)
             self.sounds.append((t, decode(MEDIA / path, offset, length)))
@@ -434,6 +437,47 @@ class Short:
         if t < 0.12:      # a quick fade in
             im = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), im, t / 0.12)
         return im
+
+
+_BANDS = {}
+
+
+def take_band(tk, a, b):
+    """What the band played between a and b seconds into a recording, cut from the whole take's band
+    (so every part has the same loudness), faded a little at both ends."""
+    key = str(tk["folder"])
+    if key not in _BANDS:
+        _BANDS[key] = whole_band(tk)
+    audio = _BANDS[key][int(a * SR): int(b * SR)].copy()
+    f = min(len(audio) // 4, int(0.08 * SR))
+    if f:
+        audio[:f] *= np.linspace(0, 1, f)
+        audio[-f:] *= np.linspace(1, 0, f)
+    return audio
+
+
+def whole_band(tk):
+    """The band through a whole recording: its ovos.midi.events at the wall-clock times they were meant
+    for, less what a later ovos.midi.cancel or ovos.midi.stop took back, played by the MIDI plugin's synth."""
+    import band
+    w0 = tk["wall_t0"]
+    events = []                                   # (seconds into the take, source, event)
+    for m in tk.get("midi", []):
+        d = m.get("data") or {}
+        src = d.get("source", "")
+        if m["type"] == "ovos.midi.events":
+            at = float(d.get("at") or m["wall"])
+            events += [(at - w0 + float(ev[1]), src, ev) for ev in d.get("events", [])]
+        elif m["type"] == "ovos.midi.cancel":
+            after = float(d.get("after") or m["wall"]) - w0
+            events = [e for e in events if e[1] != src or e[0] <= after]
+        elif m["type"] == "ovos.midi.stop":
+            stop = m["wall"] - w0
+            events = [e for e in events if e[1] != src or e[0] <= stop]
+    end = tk["frames"][-1][1] + 2
+    audio = band.render([(max(0.0, t), ev) for t, _, ev in events if t < end], end, sr=SR)
+    audio = audio.mean(1) if audio.ndim > 1 else audio
+    return audio / (np.abs(audio).max() + 1e-9) * 0.9
 
 
 def decode(path, offset, seconds):
