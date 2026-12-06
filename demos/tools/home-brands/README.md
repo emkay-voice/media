@@ -15,9 +15,9 @@ It is made by code, from the real thing:
   zigbee2mqtt.io) – their owners' trademarks, shown only to say what Emkay Home works with.
 - **Emkay's voice** is Piper's `en_GB-alan-low`, Emkay's English voice; the face is the promo's port of
   ovos-visage (`../../../promo/build/visage.py`), its mouth moving with the voice.
-- **The music** is ovos-skill-jamband's funk on *When the Saints* (drums, bass, guitar, brass, four bars
-  to build up), played offline by ovos-phal-plugin-midi's synth through the shorts' `band.py`, and ducked
-  while Emkay talks.
+- **The music** is ovos-skill-jamband's bossa on *Scarborough Fair* (drums, bass, guitar, four bars to
+  build up), played offline by ovos-phal-plugin-midi's synth through the shorts' `band.py` – real
+  background music: low, and not ducked while Emkay talks.
 
 `script.py` holds every line, what is on screen while it is said and the speech bubble; `build.py`
 puts it together.

@@ -44,7 +44,7 @@ MUTED = (138, 150, 168)
 ACCENT = (34, 167, 240)          # Emkay Home's accent, as its control panel has it
 CARD = (20, 27, 36)
 LINE = (35, 44, 56)
-MUSIC = ("funk", ["drums", "bass", "guitar", "brass"], "saints")
+MUSIC = ("bossa", ["drums", "bass", "guitar"], "scarborough_fair")
 
 
 def font(weight, size):
@@ -139,10 +139,11 @@ def mix(items, total):
     m = music(total + 0.5)[:n]
     mus = np.zeros((n, 2))
     mus[: len(m)] = m
-    env = np.where(speaking, 0.16, 0.45)
+    # real background music: low, and the same under Emkay's voice as between his lines
+    env = np.full(n, 0.26)
     for it in items:
         if it.get("end"):
-            env[int(it["start"] * SR):] = 0.6
+            env[int(it["start"] * SR):] = 0.4
     k = int(0.25 * SR)
     env = np.convolve(env, np.ones(k) / k, mode="same")
     fade = int(2.5 * SR)
