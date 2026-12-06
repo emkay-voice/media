@@ -320,12 +320,13 @@ def wrap(text, f, d, maxw):
     return lines + [cur]
 
 
-def subtitle(im, text):
+def subtitle(im, text, top=False):
+    """At the bottom – or at the top, where the picture has something to read at the bottom."""
     d = ImageDraw.Draw(im, "RGBA")
     f = font("Medium", 42)
     lines = wrap(text, f, d, 1500)
     lh, bh = 56, 56 * len(lines) + 30
-    y0 = H - 64 - bh
+    y0 = 50 if top else H - 64 - bh
     bw = max(d.textlength(line, font=f) for line in lines) + 70
     d.rounded_rectangle((W / 2 - bw / 2, y0, W / 2 + bw / 2, y0 + bh), 22, fill=(0, 0, 0, 185))
     for i, line in enumerate(lines):
@@ -397,7 +398,7 @@ def frame(i):
         if j + 1 < len(spoken):
             until = min(until, spoken[j + 1]["vstart"] - 0.1)
         if it["vstart"] - 0.1 <= t < until:
-            subtitle(im, it["t"])
+            subtitle(im, it["t"], it.get("sub_top", False))
     return im
 
 
