@@ -52,6 +52,7 @@ MUTED = (138, 150, 168)
 ACCENT = getattr(SCRIPT, "ACCENT", (34, 167, 240))     # Emkay Home's accent, as its control panel has it
 CARD = (20, 27, 36)
 LINE = (35, 44, 56)
+MONO = os.environ.get("MONO", "/usr/share/fonts/google-noto-vf/NotoSansMono[wght].ttf")
 MUSIC = SCRIPT.MUSIC
 LEVEL = getattr(SCRIPT, "LEVEL", 0.26)
 
@@ -239,7 +240,39 @@ def draw_card(o, t):
         d.text((W / 2, y), line, font=font("Regular" if i else "Medium", 46 if not i else 38),
                fill=ACCENT if i == 0 else MUTED, anchor="ma")
         y += 70
+    if o.get("code"):
+        # a line to type, as in a terminal
+        f = ImageFont.truetype(MONO, 52)
+        tw = d.textlength("$ " + o["code"], font=f)
+        x0, y0 = W / 2 - tw / 2 - 60, y + 20
+        d.rounded_rectangle((x0, y0, W - x0, y0 + 130), 24, fill=CARD, outline=LINE, width=3)
+        d.text((x0 + 60, y0 + 65), "$ ", font=f, fill=MUTED, anchor="lm")
+        d.text((x0 + 60 + d.textlength("$ ", font=f), y0 + 65), o["code"], font=f, fill=INK, anchor="lm")
     return im
+
+
+def draw_cols(o):
+    """Two lists side by side, e.g. what is shared and what is kept: (title, [lines]) each."""
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    for k, (title, lines) in enumerate((o["left"], o["right"])):
+        x0 = 140 + k * 860
+        d.rounded_rectangle((x0, 140, x0 + 780, 860), 30, fill=CARD, outline=ACCENT if k == 0 else LINE, width=3)
+        d.text((x0 + 60, 200), title, font=font("Medium", 54), fill=ACCENT if k == 0 else MUTED, anchor="la")
+        for i, line in enumerate(lines):
+            y = 330 + i * 100
+            d.ellipse((x0 + 62, y + 14, x0 + 82, y + 34), fill=ACCENT if k == 0 else MUTED)
+            d.text((x0 + 110, y), line, font=font("Regular", 44), fill=INK, anchor="la")
+    return im
+
+
+def tag(im, text):
+    """Which device we are at: a small label at the top left."""
+    d = ImageDraw.Draw(im, "RGBA")
+    f = font("Medium", 40)
+    tw = d.textlength(text, font=f)
+    d.rounded_rectangle((60, 50, 60 + tw + 64, 120), 35, fill=(20, 27, 36, 230), outline=ACCENT, width=3)
+    d.text((92, 85), text, font=f, fill=INK, anchor="lm")
 
 
 def pop(x):
@@ -352,6 +385,8 @@ def shot_frame(sh, t):
         return im
     if kind == "logos":
         return draw_logos(t)
+    if kind == "cols":
+        return draw_cols(sh["shot"][1])
     if kind == "seq":
         # pictures one after another, `step` seconds each, the last one stays
         _, paths, step = sh["shot"]
@@ -389,6 +424,8 @@ def frame(i):
     im = shot_frame(sh, t)
     if k > 0 and t - sh["start"] < XF:
         im = Image.blend(shot_frame(shots[k - 1], t), im, ease((t - sh["start"]) / XF))
+    if sh["item"].get("tag"):
+        tag(im, sh["item"]["tag"])
     spoken = [it for it in items if it.get("t")]
     for it in items:
         if it.get("cap") and it["start"] <= t < it["end"]:
