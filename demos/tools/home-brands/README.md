@@ -19,8 +19,8 @@ It is made by code, from the real thing:
   build up), played offline by ovos-phal-plugin-midi's synth through the shorts' `band.py` – real
   background music: low, and not ducked while Emkay talks.
 
-`script.py` holds every line, what is on screen while it is said and the speech bubble; `build.py`
-puts it together.
+`script.py` holds every line, what is on screen while it is said and the speech bubble;
+`../film/build.py` puts it together (the same builder makes `../games`).
 
 ## What you need
 
@@ -28,9 +28,11 @@ puts it together.
 - an `ffmpeg` with libx264 (`$FFMPEG`; e.g. the one in `imageio-ffmpeg`), the Inter fonts (`$FONTS`) and
   Piper's `en_GB-alan-low` (`.onnx` and `.onnx.json`) in `$VOICES`
 
+From `demos/tools`:
+
 ```bash
-python build.py --frames 2,10,20    # a few test stills in build/
-python build.py                     # the video
+python film/build.py home-brands --frames 2,10,20    # a few test stills in home-brands/build/
+python film/build.py home-brands                     # the video
 ```
 
 `build/` is not in the repository. A part of the pictures already made is kept: delete `build/p*.mp4`

@@ -11,6 +11,9 @@ it – or ("face", {...}), ("card", {...}) or ("logos", {...}). "reveal" shows t
 
 S = "shots/"
 YOU = "You"
+FINAL = "emkay-home-brands.mp4"
+MUSIC = ("bossa", ["drums", "bass", "guitar"], "scarborough_fair")     # low and steady under the voice
+LOGO = "logos/emkay-home.png"
 
 # the brands, in the order Emkay names them
 LOGOS = [("dirigera", "IKEA DIRIGERA"), ("hue", "Philips Hue"), ("shelly", "Shelly"),

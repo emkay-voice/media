@@ -1,7 +1,11 @@
-"""Build "Emkay Home – every brand, one home" (about 45 s, 1920×1080): Emkay's voice, the jam band's funk,
-the house's control panel, the manual, and the brands' logos popping in on the beat.
+"""Build one of the demos' short films (about 45 s, 1920×1080) from a folder with its script.py: Emkay's
+voice and face, the jam band underneath, the pictures in shots/, logos in logos/ popping in as they are named.
 
-usage: python build.py [--frames t1,t2,...]   (frames = a few test stills only)
+usage: python film/build.py <folder> [--frames t1,t2,...]   (frames = a few test stills only)
+       e.g. python film/build.py home-brands, python film/build.py games
+
+The script says what is said and shown (ITEMS), and FINAL (the mp4 in demos/), MUSIC (style, parts, tune),
+LOGO (the end card's logo), LOGOS (the grid), and if it likes COLS, ACCENT and LEVEL (the music's level).
 
 It borrows the promo's port of the ovos-visage face (../../../promo/build/visage.py) and the shorts'
 band (../../../shorts/build/band.py: ovos-skill-jamband's own events, played by ovos-phal-plugin-midi's
@@ -22,8 +26,12 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = Path(__file__).resolve().parent
-MEDIA = HERE.parents[2]
+TOOL = Path(__file__).resolve().parent
+MEDIA = TOOL.parents[2]
+if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+    sys.exit(__doc__)
+HERE = (Path.cwd() / sys.argv[1]).resolve()
+VOICES = Path(os.environ.get("VOICES", "voices")).resolve()
 sys.path[:0] = [str(HERE), str(MEDIA / "promo" / "build"), str(MEDIA / "shorts" / "build")]
 import script as SCRIPT  # noqa: E402
 import visage  # noqa: E402
@@ -32,8 +40,8 @@ os.chdir(HERE)
 OUT = HERE / "build"
 (OUT / "vo").mkdir(parents=True, exist_ok=True)
 FONTS = Path(os.environ.get("FONTS", "/usr/share/fonts/opentype/inter"))
-VOICE = Path(os.environ.get("VOICES", "voices")) / "en_GB-alan-low.onnx"
-FINAL = MEDIA / "demos" / "emkay-home-brands.mp4"
+VOICE = VOICES / "en_GB-alan-low.onnx"
+FINAL = MEDIA / "demos" / SCRIPT.FINAL
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")       # one with libx264
 SR, LS, FPS = 44100, "1.04", 30
 W, H = 1920, 1080
@@ -41,10 +49,11 @@ W, H = 1920, 1080
 BG = (5, 7, 10)
 INK = (255, 255, 255)
 MUTED = (138, 150, 168)
-ACCENT = (34, 167, 240)          # Emkay Home's accent, as its control panel has it
+ACCENT = getattr(SCRIPT, "ACCENT", (34, 167, 240))     # Emkay Home's accent, as its control panel has it
 CARD = (20, 27, 36)
 LINE = (35, 44, 56)
-MUSIC = ("bossa", ["drums", "bass", "guitar"], "scarborough_fair")
+MUSIC = SCRIPT.MUSIC
+LEVEL = getattr(SCRIPT, "LEVEL", 0.26)
 
 
 def font(weight, size):
@@ -140,10 +149,10 @@ def mix(items, total):
     mus = np.zeros((n, 2))
     mus[: len(m)] = m
     # real background music: low, and the same under Emkay's voice as between his lines
-    env = np.full(n, 0.26)
+    env = np.full(n, LEVEL)
     for it in items:
         if it.get("end"):
-            env[int(it["start"] * SR):] = 0.4
+            env[int(it["start"] * SR):] = LEVEL * 1.55
     k = int(0.25 * SR)
     env = np.convolve(env, np.ones(k) / k, mode="same")
     fade = int(2.5 * SR)
@@ -213,7 +222,7 @@ def draw_card(o, t):
     d = ImageDraw.Draw(im)
     y = 300
     if o.get("logo"):
-        paste_logo(im, "logos/emkay-home.png", W / 2, 290, 240)
+        paste_logo(im, SCRIPT.LOGO, W / 2, 290, 240)
         y = 450
     if o.get("title"):
         d.text((W / 2, y), o["title"], font=font("Light", 120), fill=INK, anchor="ma")
@@ -234,16 +243,18 @@ def pop(x):
 def draw_logos(t):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im, "RGBA")
-    tw, th, gx, gy = 470, 190, 36, 34
-    x0 = (W - (3 * tw + 2 * gx)) / 2
+    cols = getattr(SCRIPT, "COLS", 3)
+    gx, gy, th = 36, 34, 190
+    tw = min(470, (W - 120 - (cols - 1) * gx) // cols)
+    x0 = (W - (cols * tw + (cols - 1) * gx)) / 2
     y0 = 110
-    f = font("Medium", 38)
+    f = font("Medium", 38 if cols <= 3 else 34)
     for i, (slug, name) in enumerate(SCRIPT.LOGOS):
         at = REVEALS[i] if i < len(REVEALS) else 1e9
         if t < at:
             continue
         s = pop(t - at)
-        r, c = divmod(i, 3)
+        r, c = divmod(i, cols)
         cx, cy = x0 + c * (tw + gx) + tw / 2, y0 + r * (th + gy) + th / 2
         w2, h2 = tw / 2 * s, th / 2 * s
         d.rounded_rectangle((cx - w2, cy - h2, cx + w2, cy + h2), int(26 * s), fill=CARD,
@@ -251,8 +262,9 @@ def draw_logos(t):
         if s > 0.6:
             ls = int(120 * s)
             lx = cx - w2 + 30 + ls / 2
-            d.rounded_rectangle((lx - ls / 2 - 8, cy - ls / 2 - 8, lx + ls / 2 + 8, cy + ls / 2 + 8), 22,
-                                fill=(246, 248, 251))
+            if getattr(SCRIPT, "LOGO_BACKING", True):
+                d.rounded_rectangle((lx - ls / 2 - 8, cy - ls / 2 - 8, lx + ls / 2 + 8, cy + ls / 2 + 8), 22,
+                                    fill=(246, 248, 251))
             paste_logo(im, f"logos/{slug}.png", lx, cy, ls)
             d.text((lx + ls / 2 + 34, cy), name, font=f, fill=INK, anchor="lm")
     return im
@@ -312,6 +324,15 @@ def shot_frame(sh, t):
         return im
     if kind == "logos":
         return draw_logos(t)
+    if kind == "seq":
+        # pictures one after another, `step` seconds each, the last one stays
+        _, paths, step = sh["shot"]
+        k = (t - sh["start"]) / step
+        j = min(int(k), len(paths) - 1)
+        im = load(paths[j]).resize((W, H))
+        if j + 1 < len(paths) and k - j > 0.85:
+            im = Image.blend(im, load(paths[j + 1]).resize((W, H)), ease((k - j - 0.85) / 0.15))
+        return im
     return draw_card(sh["shot"][1], t)
 
 
