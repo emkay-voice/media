@@ -2,3 +2,5 @@ shorts/build/takes
 shorts/build/cache
 shorts/build/voices
 shorts/build/__pycache__
+demos/tools/home-brands/build
+__pycache__/
