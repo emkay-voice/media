@@ -42,5 +42,5 @@ after changing the pictures or the script.
 set to English, with Emkay Home's `system.conf` as `MYCROFT_SYSTEM_CONFIG`) on a test bus, with
 ovos-PHAL-plugin-home and the brands installed and openHAB 4.3 in podman; the manual's `site/` and
 emkay.ai served locally. To take them again, set the house up the same way and scroll to the same places:
-*Brands*, *Connect a brand* (empty, filled in, saved), the devices (all, and the kitchen before and after
+*Brands* before and after, *Connect a brand* filled in, the devices (all, and the kitchen before and after
 its light is turned off), and the manual's chapters 8 and 9.
