@@ -139,10 +139,10 @@ def mix(items, total):
     m = music(total + 0.5)[:n]
     mus = np.zeros((n, 2))
     mus[: len(m)] = m
-    env = np.where(speaking, 0.40, 0.85)
+    env = np.where(speaking, 0.16, 0.45)
     for it in items:
         if it.get("end"):
-            env[int(it["start"] * SR):] = 0.9
+            env[int(it["start"] * SR):] = 0.6
     k = int(0.25 * SR)
     env = np.convolve(env, np.ones(k) / k, mode="same")
     fade = int(2.5 * SR)
