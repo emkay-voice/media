@@ -207,6 +207,14 @@ def ken_burns(path, r0, r1, u):
     return im.transform((W, H), Image.EXTENT, (px, py, px + pw, py + ph), Image.BICUBIC)
 
 
+def fill(path):
+    """A picture filling the frame: cut to 16:9 around its middle."""
+    im = load(path)
+    iw, ih = im.size
+    ph = iw * 9 / 16
+    return im.transform((W, H), Image.EXTENT, (0, (ih - ph) / 2, iw, (ih + ph) / 2), Image.BICUBIC)
+
+
 def face_at(im, t, cx, cy, scale):
     i = min(int(round(t * FPS)), len(ANIM["mouth"]) - 1)
     visage.draw(im, cx, cy, scale, ANIM["mouth"][i], ANIM["eyes"][i], ANIM["listen"][i], t)
@@ -240,7 +248,26 @@ def pop(x):
     return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2 if x < 1 else 1.0
 
 
+def draw_icons(t):
+    """Many icons without names, as on a store's front page, popping in as they are named."""
+    im = Image.new("RGB", (W, H), BG)
+    cols = SCRIPT.COLS
+    size, gap = 170, 30
+    rows = -(-len(SCRIPT.LOGOS) // cols)
+    x0 = (W - (cols * size + (cols - 1) * gap)) / 2 + size / 2
+    y0 = (920 - (rows * size + (rows - 1) * gap)) / 2 + size / 2
+    for i, (slug, _) in enumerate(SCRIPT.LOGOS):
+        at = REVEALS[i] if i < len(REVEALS) else 1e9
+        if t < at:
+            continue
+        r, c = divmod(i, cols)
+        paste_logo(im, f"logos/{slug}.png", x0 + c * (size + gap), y0 + r * (size + gap), max(1, int(size * pop(t - at))))
+    return im
+
+
 def draw_logos(t):
+    if getattr(SCRIPT, "ICONS_ONLY", False):
+        return draw_icons(t)
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im, "RGBA")
     cols = getattr(SCRIPT, "COLS", 3)
@@ -329,9 +356,9 @@ def shot_frame(sh, t):
         _, paths, step = sh["shot"]
         k = (t - sh["start"]) / step
         j = min(int(k), len(paths) - 1)
-        im = load(paths[j]).resize((W, H))
+        im = fill(paths[j])
         if j + 1 < len(paths) and k - j > 0.85:
-            im = Image.blend(im, load(paths[j + 1]).resize((W, H)), ease((k - j - 0.85) / 0.15))
+            im = Image.blend(im, fill(paths[j + 1]), ease((k - j - 0.85) / 0.15))
         return im
     return draw_card(sh["shot"][1], t)
 

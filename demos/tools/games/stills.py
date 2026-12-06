@@ -90,6 +90,21 @@ def board_games():
     save(m["picture"].compose(g, w), "chess")
 
 
+def more_board_games():
+    for repo, file, said in [
+            ("mill", "mill.json", ["play mill", "1", "5", "22", "13", "10"]),
+            ("checkers", "checkers.json", ["play checkers", "24 to 20", "21 to 17", "22 to 17", "23 to 19", "20 to 11"]),
+            ("snakes-and-ladders", "snakes_and_ladders.json", ["play snakes and ladders"] + ["roll"] * 8),
+            ("backgammon", "backgammon.json", ["play backgammon", "roll", "13 to 9", "13 to 9", "24 to 20", "24 to 20",
+                                               "roll"]),
+            ("four-in-a-row", "four_in_a_row.json", ["play four in a row", "4", "3", "5", "4", "2"]),
+            ("reversi", "reversi.json", ["play reversi", "d3", "e6", "c3"]),
+            ("code-breaker", "codebreaker.json", ["play code breaker", "red blue green yellow", "blue red yellow purple",
+                                                  "green orange red blue", "red green blue orange"])]:
+        m, g, w, _ = play(f"ovos-skill-{repo}", file, said, repo, seed=4)
+        save(m["picture"].compose(g, w), repo)
+
+
 def arcade():
     m, g, w, game = play("ovos-skill-pixman", "pixman.json", [], "pixman", seed=7)
     bot = tool("ovos-skill-pixman", "bot")
@@ -139,7 +154,11 @@ def adventures():
               place={"hans": ("throne", [560, 225, 175])})
     # the little Emkay robot on the workbench, the ship's red lamp speaking
     adventure("ovos-adventure-plugin-emkay-in-space", "workshop", "space", voice="aura")
-    adventure("ovos-adventure-plugin-sunken-ship", "bridge", "ship")
+    # and more: a diver at the wreck, a mummy waking in the museum, the dragon on its hoard, an egg hatching
+    adventure("ovos-adventure-plugin-sunken-ship", "outside", "ship")
+    adventure("ovos-adventure-plugin-night-watch", "egypt", "night-watch")
+    adventure("ovos-adventure-plugin-dragons-egg", "lair", "dragons-egg", voice="dragon")
+    adventure("ovos-adventure-plugin-hatchery", "nest", "hatchery", voice="owl")
 
 
 def strip(repo, scale, boxes):
@@ -169,6 +188,7 @@ def screens():
 
 if __name__ == "__main__":
     board_games()
+    more_board_games()
     arcade()
     adventures()
     screens()
