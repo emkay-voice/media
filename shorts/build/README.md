@@ -48,3 +48,13 @@ python build.py da coach --frames 2,8,15   # a few test stills in cache/
 `takes/`, `cache/` and `voices/` are not in the repository. A recording can come out differently from
 time to time (Emkay's answers are live: a fact service may not answer, a quiz asks another flag), so look
 at the takes before building – `from`/`to` in `shorts.py` point into them by step and seconds.
+
+## The teachers short
+
+`emkay-teachers-<lang>.mp4` shows Emkay's teachers (maths, reading, languages, coding, copyright, religion,
+children's rights, the brain and AI), recorded from their own demos on the real Emkay. It has its own code:
+`teach_record.py` installs the teachers and records the takes in `teach_takes.py` (`--en` for English),
+and `teach_short.py da|en` puts the short together with `build.py`'s Short. Its music is `teach_band.py`:
+the jam band built up the way the teachers teach – the piano alone ("I show you"), drums and bass joining
+("we do it together"), the whole band with a glockenspiel on the tune ("now you try") – ending on one
+chord under the end card.
