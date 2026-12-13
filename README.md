@@ -28,6 +28,10 @@ The singing is Emkay's own Piper voice tuned to the melody, played with
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi); the jams are
 [ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband).
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Emkay's discussions](https://github.com/orgs/emkay-voice/discussions) – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/media/issues).
+
 ## License
 
 The code (`index.html`, `texts.js`, `promo/build/`, `demos/tools/`, `shorts/build/`) is Apache-2.0, like the rest of emkay-voice.
