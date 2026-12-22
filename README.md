@@ -1,4 +1,4 @@
-# Emkay media
+# <img src='https://raw.githubusercontent.com/emkay-voice/design/main/icons/media.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> Emkay media
 
 Videos and recordings of [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in your browser,
 and how they are made. Shown at **https://emkay.ai/media/** (GitHub Pages; every item has its own link,
