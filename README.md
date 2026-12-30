@@ -38,7 +38,7 @@ the space channel is NASA's *The Last Mission to Hubble* (2008).
 
 `demos/emkay-code.mp4` follows a real bug in OpenVoiceOS' padatious, and its fix
 ([OpenVoiceOS/ovos-padatious-pipeline-plugin#226](https://github.com/OpenVoiceOS/ovos-padatious-pipeline-plugin/pull/226)).
-A script moved the mouse and typed. The install is on vscode.dev. After that it is VS Code for the Web on my own machine, with
+A script moved the mouse and typed. The install and the GitHub sign-in are on vscode.dev. The rest is VS Code for the Web on my own machine, with
 Emkay Code 0.14.0 before it was out, and the address bar is drawn. The narrator is Kokoro (`af_heart`), as in the tour.
 
 ## Questions and ideas
