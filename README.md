@@ -28,6 +28,12 @@ The singing is Emkay's own Piper voice tuned to the melody, played with
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi); the jams are
 [ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband).
 
+## About the tour
+
+`demos/emkay-tour.mp4` is a real Emkay in a browser, recorded while a script typed in its terminal. Emkay speaks
+with its own voice. The narrator is [Kokoro](https://github.com/hexgrad/kokoro) (`af_heart`, Apache-2.0). The film on
+the space channel is NASA's *The Last Mission to Hubble* (2008).
+
 ## Questions and ideas
 
 Ask, share an idea or show what you made in [Emkay's discussions](https://github.com/orgs/emkay-voice/discussions) – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/media/issues).
