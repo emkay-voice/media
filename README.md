@@ -34,6 +34,13 @@ The singing is Emkay's own Piper voice tuned to the melody, played with
 with its own voice. The narrator is [Kokoro](https://github.com/hexgrad/kokoro) (`af_heart`, Apache-2.0). The film on
 the space channel is NASA's *The Last Mission to Hubble* (2008).
 
+## About the Emkay Code film
+
+`demos/emkay-code.mp4` follows a real bug in OpenVoiceOS' padatious, and its fix
+([OpenVoiceOS/ovos-padatious-pipeline-plugin#226](https://github.com/OpenVoiceOS/ovos-padatious-pipeline-plugin/pull/226)).
+A script moved the mouse and typed. The install is on vscode.dev. After that it is VS Code for the Web on my own machine, with
+Emkay Code 0.14.0 before it was out, and the address bar is drawn. The narrator is Kokoro (`af_heart`), as in the tour.
+
 ## Questions and ideas
 
 Ask, share an idea or show what you made in [Emkay's discussions](https://github.com/orgs/emkay-voice/discussions) – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/media/issues).
